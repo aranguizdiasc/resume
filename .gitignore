@@ -6,3 +6,6 @@
 *.fls
 *.run.xml
 *.bcf
+*.blg
+*.bbl
+*.synctex.gz
