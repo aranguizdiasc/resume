@@ -1,0 +1,245 @@
+\documentclass[a4,10pt]{article}
+
+%%%%%%% --------------------------------------------------------------------------------------
+%%%%%%%  STARTING HERE, DO NOT TOUCH ANYTHING 
+%%%%%%% --------------------------------------------------------------------------------------
+% (FontAwesome loader moved below after fontspec)
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{hyperref}
+\usepackage{csquotes}
+\usepackage{tabularx}
+\hypersetup{colorlinks=true,urlcolor=black}
+\usepackage[11pt]{moresize}
+\usepackage{setspace}
+\usepackage{fontspec}
+\usepackage{svg}
+% Load FontAwesome from local ./fonts/ folder if available, otherwise fall back to text labels.
+% We load this here so \newfontfamily is available.
+\IfFileExists{./fonts/FontAwesome.otf}{%
+    \newfontfamily{\FAFont}{./fonts/FontAwesome.otf}
+    % Define icon commands using FontAwesome unicode codepoints (Font Awesome Free mapping)
+    \newcommand{\faMobile}{{\FAFont\symbol{"F10B}}}
+    \newcommand{\faEnvelope}{{\FAFont\symbol{"F0E0}}}
+    \newcommand{\faLinkedinSquare}{{\FAFont\symbol{"F08C}}}
+}{%
+    % Fallback simple labels when icon font isn't available
+    \newcommand{\faMobile}{Mobile:}
+    \newcommand{\faEnvelope}{Email:}
+    \newcommand{\faLinkedinSquare}{LinkedIn:}
+}
+\usepackage[inline]{enumitem}
+\usepackage{array}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+\usepackage{anyfontsize}
+
+% Small helper used for larger inline icons/text. Defined here to avoid undefined macro errors.
+\newcommand{\BIG}{\Large}
+
+%%%% Set Margins
+\usepackage[margin=1cm, top=0.8cm]{geometry}
+
+%%%% Set Fonts
+\setmainfont[
+BoldFont=SourceSansPro-Semibold.otf, %SourceSansPro-Bold.otf
+ItalicFont=SourceSansPro-RegularIt.otf
+]{SourceSansPro-Regular.otf}
+\setsansfont{SourceSansPro-Semibold.otf}
+
+%%%% Set Page
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+%%%% Set URL Style
+\urlstyle{same}
+
+%%%% Set Indentation
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+%%%% Set Secondary Color
+\definecolor{UI_blue}{RGB}{32, 64, 151}
+
+%%%% Define New Commands
+\usepackage[style=nature, maxbibnames=3]{biblatex}
+\addbibresource{Publications.bib}
+
+%%%% Bold Name in Publications
+\renewcommand*{\mkbibnamegiven}[1]{%
+\ifitemannotation{highlight}
+{\textbf{#1}}
+{#1}}
+
+\renewcommand*{\mkbibnamefamily}[1]{%
+\ifitemannotation{highlight}
+{\textbf{#1}}
+{#1}}
+
+%%%% Set Sections formatting
+\titleformat{\section}{
+\color{UI_blue} \scshape \raggedright \large 
+}{}{0em}{}[\vspace{-10pt} \hrulefill \vspace{-6pt}]
+
+%%%% Set Subtext Formatting
+\newcommand{\subtext}[1]{
+#1\par\vspace{-0.2cm}}
+
+%%%% Set Item Spacing
+\setlist[itemize]{align=parleft,left=0pt..1em}
+
+%%%% New Itemize "Zitemize" Formatting - tighter spacing than itemize
+\newenvironment{zitemize}{
+\begin{itemize}\itemsep0pt \parskip0pt \parsep1pt}
+{\end{itemize}\vspace{-0.5cm}}
+
+%%%% Define Skills Bold Formatting
+\newcommand{\hskills}[1]{
+\textbf{\bfseries #1} }
+
+%%%% Set Subsection formatting
+\titleformat{\subsection}{\vspace{-0.1cm} 
+\bfseries \fontsize{11pt}{2cm}}{}{0em}{}[\vspace{-0.2cm}]
+
+%%%%%%% --------------------------------------------------------------------------------------
+%%%%%%% --------------------------------------------------------------------------------------
+%%%%%%%  END OF "DO NOT TOUCH" REGION
+%%%%%%% --------------------------------------------------------------------------------------
+%%%%%%% --------------------------------------------------------------------------------------
+
+\begin{document}
+
+% Header section using tabularx for precise alignment
+\begin{center}
+\begin{tabularx}{\textwidth}{@{} X c X @{}}
+    & \begin{minipage}{\linewidth}
+        \centering
+        {\Huge Carolina Aránguiz Dias}\\[4pt]
+        {\small
+            \begin{center}
+                % Prefer PDF icons (pre-converted). If not present, try SVG (requires Inkscape). Otherwise use text fallbacks.
+                % Slightly larger phone icon (not lowered)
+                \IfFileExists{phone.pdf}{\raisebox{-0.5ex}{\includegraphics[width=0.36cm]{phone.pdf}}}{\IfFileExists{phone.svg}{\includesvg[width=0.32cm]{phone}}{\faMobile}} \ (786) 575-8607 \quad
+                % Slightly larger and lowered email icon
+                \IfFileExists{email.pdf}{\raisebox{-0.5ex}{\includegraphics[width=0.36cm]{email.pdf}}}{\IfFileExists{email.svg}{\raisebox{-0.6ex}{\includesvg[width=0.36cm]{email}}}{\raisebox{-0.6ex}{\faEnvelope}}} \ \href{mailto:carolinaaranguizdias@gmail.com}{carolinaaranguizdias@gmail.com} \quad
+                % Slightly larger and lowered linkedin icon
+                \IfFileExists{linkedin.pdf}{\raisebox{-0.5ex}{\includegraphics[width=0.38cm]{linkedin.pdf}}}{\IfFileExists{linkedin.svg}{\raisebox{-0.6ex}{\includesvg[width=0.36cm]{linkedin}}}{\raisebox{-0.6ex}{\faLinkedinSquare}}} \ \href{https://linkedin.com/in/carolinaaranguizdias}{linkedin.com/in/carolinaaranguizdias} \quad
+                % Slightly larger and lowered location icon
+                \IfFileExists{location.pdf}{\raisebox{-0.5ex}{\includegraphics[width=0.36cm]{location.pdf}}}{\IfFileExists{location.svg}{\raisebox{-0.6ex}{\includesvg[width=0.36cm]{location}}}{\raisebox{-0.6ex}{Location:}}} \ Gainesville, FL
+            \end{center}      }
+    \end{minipage} \\
+    \end{tabularx}
+    \end{center}
+
+% Education section
+\vspace{-0.25cm}
+\section{Education}
+\begin{spacing}{1.1}
+\subsection*{B.S. Computer Science, {\normalsize \normalfont University of Florida Honors Program, GPA: 3.74/4.00} \hfill Aug 2022 --- May 2026} 
+% \subsection*{Graduated Summa Cum Laude, {\normalsize \normalfont Immaculata-La Salle High School, Miami, FL, GPA: 5.34/4.00} \hfill Aug 2018 --- May 2022} 
+\subsection*{Relevant Coursework {\normalsize \normalfont Data Structures \& Algorithms, Operating Systems, Information \& Database Systems, Algorithm Abstraction \& Design, UX Design, Machine Learning, Natural Language Processing}} 
+\end{spacing}
+
+% Experience section
+\vspace{0.2cm}
+\section{Experience}
+\begin{spacing}{1.0}
+    \subsection*{Technology Intern (Co-op), {\normalsize\normalfont \textit{Centene Corporation}} \hfill June 2025 --- Present}
+\begin{zitemize}
+    \item Architected and refactored Ansible-based automation for Cutover (enterprise app), improving scalability and reliability by replacing manual server-by-server execution with automated, multi-server orchestration
+    \item Developed Ansible playbooks to standardize deployment steps and streamline how Cutover executed environment validations and service checks across distributed servers
+    \item Reduced application test time by 51\% by implementing parallel process execution through Cutover-triggered Ansible workflows, enabling simultaneous task execution across all target servers instead of manual sequential logins
+\end{zitemize}
+
+\subsection*{Programming Fundamentals 1 Teaching Assistant, {\normalsize\normalfont \textit{UF Computer Science and Engineering Department}} \hfill Aug 2023 --- Dec 2024} 
+\begin{zitemize}
+    \item Led weekly discussion sections for reinforcing core Python concepts and troubleshooting techniques for roughly 60 students
+    \item Graded coursework and held office hours for 1-1 student support and project guidance
+    \item Collaborated with faculty to refine syllabus, projects, and instructional materials
+\end{zitemize}
+\end{spacing}
+
+% Projects section
+\vspace{0.1cm}
+\section{Projects}
+\begin{spacing}{1.0}
+\subsection*{Domestic Violence Predictor (\href{https://dv-predictor.com}{\texttt{dv-predictor.com}}), {\normalsize\normalfont \textit{JavaScript, Python, React, Vite, Tailwind CSS, scikit-learn}} \hfill Oct 2025}
+\begin{zitemize}
+    \item Deployed a full-stack web application to predict domestic violence risk based on socioeconomic and demographic factors
+    \item Trained and validated Decision Tree, KNN, and Neural Network models using scaled numerical features, an 80/20 train–test split, and cross-validation, achieving 74\% accuracy and 83\% recall before integrating the final model into the app
+    \item Built a REST API using FastAPI to host model predictions, implementing JSON-based endpoints validated through Swagger UI for integration with the React frontend 
+\end{zitemize}
+
+\subsection*{NutriVision App, {\normalsize\normalfont \textit{JavaScript, React Native, Firebase}} \hfill Jan 2024 --- Apr 2024}
+\begin{zitemize}
+    \item Built a mobile app that uses image recognition to identify meals and estimate nutritional content, allowing users to intuitively track what they eat
+    \item Integrated OpenAI’s GPT-4 Vision API using Axios to send meal image data, providing users with instant and accurate nutritional data
+    \item Implemented Firebase Authentication and Firestore for user management and storage of meal data
+\end{zitemize}
+
+\subsection*{Star Mapping, {\normalsize\normalfont \textit{C++, File I/O}} \hfill Dec 2023}
+\begin{zitemize}
+    \item Developed a program to visualize spatial distribution of stars and their relative positions in the Milky Way
+    \item Processed data for over 2 million stars, constructing a graph-based model of the galactic structure
+\end{zitemize}
+\end{spacing}
+
+% Involvement section
+\vspace{0.1cm}
+\section{Involvement}
+\begin{spacing}{1.0}
+\subsection*{President, {\normalsize\normalfont \textit{Girls Who Code at the University of Florida}} \hfill May 2025 --- Present} 
+\begin{zitemize}
+    \item Lead UF’s Girls Who Code chapter to support women in tech through mentorship, workshops, and networking initiatives
+    \item Supervise 15 officers to organize technical events, speaker panels, and professional development programs impacting 400+ students
+    \item Secured 50\% more corporate sponsorships through company outreach
+    \item Increased chapter membership from 250 to 450+ through targeted classroom promotions and campus engagement
+\end{zitemize}
+
+\subsection*{Gator Engineer Career Tracker Research, {\normalsize\normalfont \textit{UF Computer Science and Engineering Department}} \hfill Oct 2023 --- Present}
+\begin{zitemize}
+    \item Analyze employment outcomes of engineering graduates to identify factors shaping career trajectories and inform UF programs
+    \item Validated and standardized dataset quality through inter-rater reliability checks on 3,000+ entries
+\end{zitemize}
+\end{spacing}
+
+
+% Skills section
+\vspace{0.1cm}
+\section{Skills}
+\begin{spacing}{1.0}
+\begin{tabular}{p{7em} p{48em}}
+\hskills{Programming} & Python, C++, Java, JavaScript, TypeScript, MySQL \\
+\hskills{Languages} & English (Native), Spanish (Native), Portuguese (Native) \\
+\hskills{Tools \& Skills} & React, Tailwind CSS, Node.js, Firebase,
+Ansible, Bash/Unix, Git, Copilot, scikit-learn, TensorFlow, NumPy \\
+\end{tabular}
+\end{spacing}
+
+% Awards section
+\vspace{-0.15cm}
+\section{Awards \& Honors}
+\begin{spacing}{1.0}
+\begin{itemize}[leftmargin=0in, label={}]
+    \item \textbf{2022} --- \textbf{UF Honors Program Member}  
+    \subtext{Selected for outstanding academic achievement, leadership, and community engagement}
+
+    \item \textbf{2021} --- \textbf{Segal Educational Award Recipient}  
+    \subtext{Awarded following completion of Breakthrough Summer teaching fellowship}
+
+    \item \textbf{2020} --- \textbf{QuestBridge Finalist}  
+    \subtext{Recognized for exceptional academic ability and leadership despite financial challenges}
+\end{itemize}
+\end{spacing}
+
+\end{document}
